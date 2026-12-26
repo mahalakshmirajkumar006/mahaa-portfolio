@@ -72,11 +72,6 @@
               <p class="hero-tagline">
                 Designing Intelligent Systems. Exploring VLSI. Building the Future.
               </p>
-              <div class="hero-actions">
-                <button type="button" class="link-action link-action-accent" data-portal-jump="work">Explore My Work ↗</button>
-                <button type="button" id="btn-download-resume" class="link-action">Download Resume</button>
-                <button type="button" class="link-action" data-portal-jump="contact">Contact Me</button>
-              </div>
               <div class="hero-scroll-cue" id="hero-scroll-cue" aria-hidden="true">
                 <span>SCROLL DOWN</span>
                 <span class="scroll-line"></span>
@@ -285,10 +280,16 @@
                   <p class="ws-desc">
                     Let&apos;s Connect and Build Something Innovative! Always interested in connecting with professionals, engineers, researchers, and organizations working in electronics, VLSI, and emerging technologies.
                   </p>
-                  <button type="button" class="ws-cta" id="copy-email-btn" data-scramble="COPY EMAIL">
-                    <span>COPY EMAIL</span>
-                    <span>↗</span>
-                  </button>
+                  <div class="ws-cta-row">
+                    <button type="button" class="ws-cta" id="copy-email-btn" data-scramble="COPY EMAIL">
+                      <span>COPY EMAIL</span>
+                      <span>↗</span>
+                    </button>
+                    <button type="button" class="ws-cta" id="btn-download-resume" data-scramble="DOWNLOAD RESUME">
+                      <span>DOWNLOAD RESUME</span>
+                      <span>↓</span>
+                    </button>
+                  </div>
                   <span class="copy-hint" id="copy-email-hint">mahalakshmi.rajkumar2006@gmail.com</span>
                 </div>
                 <div class="ws-col-badge">
@@ -393,6 +394,6 @@
       </div>
     </div>
 
-    <script type="module" src="./main.js"></script>
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

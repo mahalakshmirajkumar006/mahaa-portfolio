@@ -177,7 +177,22 @@ html[data-broken="true"] .broken-overlay { background: #d32941; }
   color: var(--beige-bright);
   text-shadow: 0 12px 48px rgba(0, 0, 0, 0.8);
 }
-.hero-glyph { display: inline-block; transform-origin: center bottom; will-change: transform, opacity; }
+.hero-glyph {
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  --dissolve: 0;
+}
+
+/* Propagande.studio-inspired grainy dither fade overlay when cursor touches a letter */
+.hero-glyph.is-dissolving {
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.85) 62%, #000 100%),
+    repeating-conic-gradient(rgba(0, 0, 0, 0.4) 0deg 18deg, #000 18deg 36deg);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.85) 62%, #000 100%),
+    repeating-conic-gradient(rgba(0, 0, 0, 0.4) 0deg 18deg, #000 18deg 36deg);
+  mask-size: 100% 100%, 4px 4px;
+  -webkit-mask-size: 100% 100%, 4px 4px;
+}
 .hero-glyph-space { width: 0.28em; }
 
 .hero-intro-meta {
@@ -600,6 +615,13 @@ html[data-broken="true"] .broken-overlay { background: #d32941; }
 }
 
 /* Webisoft CTA color-inversion button */
+.ws-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
 .ws-cta {
   align-self: flex-start;
   display: inline-flex;
