@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <title>Mahaa R — Mahalakshmi R | VLSI &amp; ECE Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Mahalakshmi R (Mahaa R) — Electronics &amp; Communication Engineering Student and Aspiring VLSI Engineer. Designing Intelligent Systems. Exploring VLSI. Building the Future."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Noah Head style -> Plus Jakarta Sans (intro name ONLY) | Linotte style -> Nunito (content) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-route="home">
+    <!-- Persistent Full-Viewport WebGL Crisp Dot Sphere (Scroll-Driven One-By-One Color Shifts) -->
+    <canvas id="webgl-bg" aria-hidden="true"></canvas>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="broken-overlay" aria-hidden="true"></div>
+
+    <!-- Fixed Top Navigation Bar -->
+    <header class="site-header" id="site-header">
+      <div class="header-left">
+        <button type="button" class="header-back-btn no-magnet" id="header-back-btn" aria-label="Back to universe">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+            <path d="M19 7H2M8 1L2 7L8 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+          </svg>
+          <span>BACK</span>
+        </button>
+        <div class="header-status-wrap" id="header-status-wrap">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="header-status">OPEN TO VLSI INTERNSHIPS</span>
+        </div>
+      </div>
+
+      <button type="button" class="header-center-logo no-magnet" id="header-center-logo" aria-label="Return to home">
+        Mahaa R
+      </button>
+
+      <div class="header-right">
+        <nav class="top-nav" aria-label="Primary sections">
+          <button type="button" class="top-nav-link no-magnet" data-route-target="about">ABOUT</button>
+          <button type="button" class="top-nav-link no-magnet" data-route-target="work">WORK</button>
+          <button type="button" class="top-nav-link no-magnet" data-route-target="skills">SKILLS</button>
+          <button type="button" class="top-nav-link no-magnet" data-route-target="contact">CONTACT</button>
+        </nav>
+        <span class="header-clock" id="header-clock">IST --:--:--</span>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         HOME / UNIVERSE VIEW (Straight "Mahaa R" -> Scroll Up -> Stable 1-Row 4-Card Portal Hub)
+         ========================================================= -->
+    <section class="route-view route-home is-active" id="view-home" aria-label="Home Universe">
+      <div class="home-scroll-runway" id="home-scroll-runway">
+        <div class="home-sticky-stage">
+          <div class="hero-layer" id="hero-layer">
+            <h1 class="logo-hero" id="logo-hero" aria-label="Mahaa R">
+              <span class="logo-hero-glyphs" id="logo-hero-glyphs">Mahaa R</span>
+            </h1>
+
+            <div class="hero-intro-meta" id="hero-intro-meta">
+              <p class="hero-role">
+                Electronics &amp; Communication Engineering Student &nbsp;/&nbsp; Aspiring VLSI Engineer
+              </p>
+              <p class="hero-tagline">
+                Designing Intelligent Systems. Exploring VLSI. Building the Future.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="link-action link-action-accent" data-portal-jump="work">Explore My Work ↗</button>
+                <button type="button" id="btn-download-resume" class="link-action">Download Resume</button>
+                <button type="button" class="link-action" data-portal-jump="contact">Contact Me</button>
+              </div>
+              <div class="hero-scroll-cue" id="hero-scroll-cue" aria-hidden="true">
+                <span>SCROLL DOWN</span>
+                <span class="scroll-line"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- STABLE HITBOX 1-ROW 4-CARD PORTAL HUB (Zero flicker / instant click!) -->
+          <div class="portal-camera" id="portal-camera" aria-label="Explore portfolio sections">
+            <div class="portal-row" id="portal-row">
+              <button type="button" class="portal-card no-magnet" data-route-target="about" data-card-index="0" style="--p-tone:#d32941;">
+                <span class="portal-card-visual">
+                  <span class="portal-card-bg" aria-hidden="true"></span>
+                  <span class="portal-card-content">
+                    <small class="portal-card-num">01</small>
+                    <strong class="portal-card-label">ABOUT</strong>
+                    <span class="portal-card-sub">Profile &amp; Awards</span>
+                    <span class="portal-card-explore">EXPLORE ↗</span>
+                  </span>
+                </span>
+              </button>
+
+              <button type="button" class="portal-card no-magnet" data-route-target="work" data-card-index="1" style="--p-tone:#8c7b64;">
+                <span class="portal-card-visual">
+                  <span class="portal-card-bg" aria-hidden="true"></span>
+                  <span class="portal-card-content">
+                    <small class="portal-card-num">02</small>
+                    <strong class="portal-card-label">WORK</strong>
+                    <span class="portal-card-sub">Patents &amp; Projects</span>
+                    <span class="portal-card-explore">EXPLORE ↗</span>
+                  </span>
+                </span>
+              </button>
+
+              <button type="button" class="portal-card no-magnet" data-route-target="skills" data-card-index="2" style="--p-tone:#b81d33;">
+                <span class="portal-card-visual">
+                  <span class="portal-card-bg" aria-hidden="true"></span>
+                  <span class="portal-card-content">
+                    <small class="portal-card-num">03</small>
+                    <strong class="portal-card-label">SKILLS</strong>
+                    <span class="portal-card-sub">Tools &amp; Certs</span>
+                    <span class="portal-card-explore">EXPLORE ↗</span>
+                  </span>
+                </span>
+              </button>
+
+              <button type="button" class="portal-card no-magnet" data-route-target="contact" data-card-index="3" style="--p-tone:#cbbba0;">
+                <span class="portal-card-visual">
+                  <span class="portal-card-bg" aria-hidden="true"></span>
+                  <span class="portal-card-content">
+                    <small class="portal-card-num">04</small>
+                    <strong class="portal-card-label">CONTACT</strong>
+                    <span class="portal-card-sub">Let&apos;s Connect</span>
+                    <span class="portal-card-explore">EXPLORE ↗</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <p class="portal-hint" id="portal-hint">CLICK ANY SECTION TO EXPLORE</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         01. ABOUT VIEW (Full 100vh Fan Deck; Next link sits BELOW the fold!)
+         ========================================================= -->
+    <section class="route-view route-page" id="view-about" aria-hidden="true" aria-label="About Me, Education, Awards, and Career Interests">
+      <div class="route-scroll-inner">
+        <div class="about-deck-runway" id="about-deck-runway">
+          <div class="about-deck-screen">
+            <div class="section-head-compact">
+              <span class="section-kicker">01 &nbsp;·&nbsp; ABOUT</span>
+              <h2 class="section-title-sm">PROFILE, EDUCATION &amp; <span class="accent-red">RECOGNITION</span></h2>
+            </div>
+
+            <div class="fan-stage">
+              <div class="fan-cards-container" id="fan-cards-container" aria-label="Interactive profile cards"></div>
+            </div>
+
+            <div class="fan-controls">
+              <button type="button" class="ctrl-text" id="fan-prev" aria-label="Previous card">←</button>
+              <div class="fan-dots" id="fan-dots" aria-label="Card indicators"></div>
+              <button type="button" class="ctrl-text" id="fan-next" aria-label="Next card">→</button>
+              <span class="fan-counter" id="fan-counter">01 / 07</span>
+            </div>
+
+            <p class="fan-hint">SCROLL TO STEP THROUGH CARDS &nbsp;·&nbsp; DRAG OR CLICK ANY CARD</p>
+          </div>
+        </div>
+
+        <div class="page-pad about-next-wrap">
+          <div class="route-next-bar">
+            <button type="button" class="route-next-btn" data-route-target="work">
+              <span>NEXT SECTION</span>
+              <strong>02 · WORK &amp; PATENTS ↗</strong>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02. WORK VIEW (Earth-Style 3D Orbit + Webisoft Sticky Stacked Services for Hands-On Training)
+         ========================================================= -->
+    <section class="route-view route-page" id="view-work" aria-hidden="true" aria-label="Patents, Projects, and Experience">
+      <div class="route-scroll-inner page-pad">
+        <div class="work-header-row">
+          <div>
+            <span class="section-kicker">02 &nbsp;·&nbsp; WORK</span>
+            <h2 class="section-title-lg">PATENTS &amp; <span class="accent-red">PROJECTS</span></h2>
+          </div>
+
+          <div class="work-filters" role="tablist" aria-label="Filter work">
+            <button type="button" class="work-filter-btn is-active" data-filter="all">ALL / 05</button>
+            <button type="button" class="work-filter-btn" data-filter="patents">PATENTS / 03</button>
+          </div>
+        </div>
+
+        <div class="work-orbit-stage" aria-label="Rotating 3D project orbit">
+          <div class="work-carousel-track" id="work-carousel-track"></div>
+
+          <div class="work-title-overlay">
+            <div class="work-active-label" id="work-active-label">PATENT 01 · PROJECT 01</div>
+            <h3 class="work-active-title" id="work-active-title">MOTOSURE AI</h3>
+            <p class="work-active-sub" id="work-active-sub">Sensorless Predictive Maintenance for VFD Motors</p>
+          </div>
+        </div>
+
+        <div class="work-orbit-meta">
+          <span class="orbit-hint">SCROLL OR DRAG TO ORBIT &nbsp;·&nbsp; CLICK ANY PROJECT TO OPEN</span>
+          <span class="work-count" id="work-active-count">01 / 05</span>
+        </div>
+
+        <!-- WEBISOFT SERVICES STICKY STACKED-CARD CASCADE: HANDS-ON TRAINING -->
+        <section class="ws-section" id="experience" aria-label="Internship and Professional Experience">
+          <div class="ws-head">
+            <span class="section-kicker">/ EXPERIENCE</span>
+            <h3 class="ws-heading">Hands-on training &amp; <span class="accent-red">internships</span></h3>
+            <span class="ws-total">/004</span>
+          </div>
+          <ul class="ws-stack-list" id="experience-list" style="--total-items:4;"></ul>
+        </section>
+
+        <div class="route-next-bar">
+          <button type="button" class="route-next-btn" data-route-target="skills">
+            <span>NEXT SECTION</span>
+            <strong>03 · SKILLS &amp; CERTIFICATIONS ↗</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03. SKILLS & CERTIFICATIONS (Webisoft Sticky Stacked-Card Cascade!)
+         ========================================================= -->
+    <section class="route-view route-page" id="view-skills" aria-hidden="true" aria-label="Skills and Certifications">
+      <div class="route-scroll-inner page-pad">
+        <section class="ws-section ws-section-first" id="skills-stack">
+          <div class="ws-head">
+            <span class="section-kicker">03 &nbsp;/&nbsp; EXPERTISE</span>
+            <h2 class="ws-heading">Technical expertise &amp; <span class="accent-red">tools</span></h2>
+            <span class="ws-total">/004</span>
+          </div>
+          <ul class="ws-stack-list" id="skills-grid" style="--total-items:4;"></ul>
+        </section>
+
+        <section class="ws-section" id="certs-stack">
+          <div class="ws-head">
+            <span class="section-kicker">/ CREDENTIALS</span>
+            <h3 class="ws-heading">Verified <span class="accent-red">certifications</span></h3>
+            <span class="ws-total">/006</span>
+          </div>
+          <ul class="ws-stack-list" id="certifications-list" style="--total-items:6;"></ul>
+        </section>
+
+        <div class="route-next-bar">
+          <button type="button" class="route-next-btn" data-route-target="contact">
+            <span>NEXT SECTION</span>
+            <strong>04 · CONTACT ME ↗</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04. CONTACT VIEW (Webisoft Sticky Stacked-Card Cascade!)
+         ========================================================= -->
+    <section class="route-view route-page" id="view-contact" aria-hidden="true" aria-label="Contact Me">
+      <div class="route-scroll-inner page-pad">
+        <section class="ws-section ws-section-first" id="contact-stack">
+          <div class="ws-head">
+            <span class="section-kicker kicker-beige">04 &nbsp;/&nbsp; CONTACT</span>
+            <h2 class="ws-heading">Let&apos;s connect &amp; <span class="accent-red">build together</span></h2>
+            <span class="ws-total">/003</span>
+          </div>
+
+          <ul class="ws-stack-list" style="--total-items:3;">
+            <li class="ws-item" style="--stack-idx:0;">
+              <article class="ws-card">
+                <div class="ws-col-idx"><span class="ws-code" data-scramble="K/001">K/001</span></div>
+                <div class="ws-col-title">
+                  <h3 class="contact-giant-ws">LET&apos;S CONNECT</h3>
+                </div>
+                <div class="ws-col-body">
+                  <p class="ws-desc">
+                    Let&apos;s Connect and Build Something Innovative! Always interested in connecting with professionals, engineers, researchers, and organizations working in electronics, VLSI, and emerging technologies.
+                  </p>
+                  <button type="button" class="ws-cta" id="copy-email-btn" data-scramble="COPY EMAIL">
+                    <span>COPY EMAIL</span>
+                    <span>↗</span>
+                  </button>
+                  <span class="copy-hint" id="copy-email-hint">mahalakshmi.rajkumar2006@gmail.com</span>
+                </div>
+                <div class="ws-col-badge">
+                  <span class="ws-media-label">OPEN<br />TO<br />VLSI</span>
+                </div>
+              </article>
+            </li>
+
+            <li class="ws-item" style="--stack-idx:1;">
+              <article class="ws-card">
+                <div class="ws-col-idx"><span class="ws-code" data-scramble="K/002">K/002</span></div>
+                <div class="ws-col-title">
+                  <h3 class="ws-card-title">Direct Channels</h3>
+                </div>
+                <div class="ws-col-body">
+                  <div class="contact-links-col">
+                    <a href="mailto:mahalakshmi.rajkumar2006@gmail.com" class="contact-link-row no-magnet">
+                      <span><small>EMAIL</small><strong>mahalakshmi.rajkumar2006@gmail.com</strong></span>
+                      <span class="contact-arrow">↗</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mahalakshmi-r-05737739a/" target="_blank" rel="noopener noreferrer" class="contact-link-row no-magnet">
+                      <span><small>NETWORK</small><strong>LinkedIn</strong></span>
+                      <span class="contact-arrow">↗</span>
+                    </a>
+                    <a href="https://github.com/mahalakshmirajkumar006" target="_blank" rel="noopener noreferrer" class="contact-link-row no-magnet">
+                      <span><small>REPOSITORIES</small><strong>GitHub</strong></span>
+                      <span class="contact-arrow">↗</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="ws-col-badge">
+                  <span class="ws-media-label">IN<br />TAMIL<br />NADU</span>
+                </div>
+              </article>
+            </li>
+
+            <li class="ws-item" style="--stack-idx:2;">
+              <article class="ws-card">
+                <div class="ws-col-idx"><span class="ws-code" data-scramble="K/003">K/003</span></div>
+                <div class="ws-col-title">
+                  <h3 class="ws-card-title">Career Interests</h3>
+                </div>
+                <div class="ws-col-body">
+                  <div class="contact-interests" id="contact-interests"></div>
+                  <p class="ws-desc" style="margin-top:22px;">
+                    Design. Innovate. Engineer. Inspire.
+                  </p>
+                </div>
+                <div class="ws-col-badge">
+                  <span class="ws-media-label">2026<br />VLSI<br />GOAL</span>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- Minimal Fixed Bottom Footer Bar -->
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-left">
+        <span class="footer-copy">ALL RIGHTS RESERVED &copy; 2026 &nbsp;|&nbsp; MAHALAKSHMI R</span>
+      </div>
+
+      <div class="footer-center">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="js-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <button type="button" class="footer-pill" id="dont-touch-btn">DON&apos;T TOUCH</button>
+        <div class="meter-pill" aria-label="Scroll temperature meter">
+          <div class="meter-bars" id="footer-meter-bars"></div>
+          <span class="meter-deg" id="footer-meter-deg">00°</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Full-Screen Freestyle Project Detail Overlay -->
+    <div class="overlay-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project details">
+      <div class="overlay-modal-panel" id="project-modal-body"></div>
+    </div>
+
+    <!-- Resume Preview / Download Overlay -->
+    <div class="overlay-modal" id="resume-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Resume preview">
+      <div class="overlay-modal-panel resume-modal-panel">
+        <div class="pm-top-bar">
+          <span class="pm-kicker">CURRICULUM VITAE &nbsp;·&nbsp; MAHALAKSHMI R</span>
+          <button type="button" class="pm-close" id="rm-close-btn" aria-label="Close resume preview">
+            <span>CLOSE</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+        </div>
+
+        <div class="resume-preview-card" id="resume-preview-content"></div>
+
+        <div class="resume-modal-actions">
+          <button type="button" class="link-action link-action-accent" id="rm-print-pdf">Print / Save as PDF ↗</button>
+          <button type="button" class="link-action" id="rm-download-html">Download HTML Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
