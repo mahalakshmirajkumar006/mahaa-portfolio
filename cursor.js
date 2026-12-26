@@ -85,10 +85,13 @@ export function initParticleCursor() {
   let hoverBlend = 0; // m
   let pressBlend = 0; // f
 
-  // Color endpoints: ice-white -> 93grados crimson (#d32941)
+  // Color endpoints: ice-white -> crimson (#d32941); over light Resume card -> crisp black -> crimson!
   const restColor = [232, 238, 255];
+  const restColorDark = [12, 12, 14];
   const hoverColor = [211, 41, 65];
   let lastTintKey = "";
+  const resumeModalEl = document.getElementById("resume-modal");
+  let overResumeCard = false;
 
   function updateTintedSprite(r, g, b) {
     const key = `${r},${g},${b}`;
@@ -165,6 +168,7 @@ export function initParticleCursor() {
       const target = e.target;
       isTextField = !!target?.closest?.('input:not([type="range"]), textarea');
       isHovering = !!target?.closest?.(INTERACTIVE_SELECTOR) && !isTextField;
+      overResumeCard = !!resumeModalEl?.classList.contains("is-open") && !!target?.closest?.(".resume-preview-card");
     },
     { passive: true }
   );
@@ -206,12 +210,17 @@ export function initParticleCursor() {
       const f = pressBlend;
       const h = visibility;
 
-      const r = Math.round(restColor[0] + (hoverColor[0] - restColor[0]) * m);
-      const g = Math.round(restColor[1] + (hoverColor[1] - restColor[1]) * m);
-      const b = Math.round(restColor[2] + (hoverColor[2] - restColor[2]) * m);
+      const resumeOpen = !!resumeModalEl?.classList.contains("is-open");
+      const useDark = resumeOpen && overResumeCard;
+      const baseRest = useDark ? restColorDark : restColor;
+      const r = Math.round(baseRest[0] + (hoverColor[0] - baseRest[0]) * m);
+      const g = Math.round(baseRest[1] + (hoverColor[1] - baseRest[1]) * m);
+      const b = Math.round(baseRest[2] + (hoverColor[2] - baseRest[2]) * m);
       updateTintedSprite(r, g, b);
 
-      ctx.globalCompositeOperation = "lighter";
+      // Use normal source-over blending with black ink over the white resume card;
+      // keep additive "lighter" glow everywhere else!
+      ctx.globalCompositeOperation = useDark ? "source-over" : "lighter";
 
       // 1) Outer bloom aura: 16px -> 34px on hover
       const auraRadius = 16 + 18 * m;
