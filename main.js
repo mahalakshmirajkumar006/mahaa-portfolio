@@ -599,6 +599,42 @@ function boot() {
   const workOrbitEl = document.querySelector(".work-orbit-stage");
   const portalVisuals = portalCards.map((c) => c.querySelector(".portal-card-visual")).filter(Boolean);
 
+  // Per-glyph multi-direction intro assembly state (flies from different directions & joins into "Mahaa R"!)
+  const ASSEMBLY_VECTORS = [
+    { x: -340, y: -260, r: -28 }, // M: top-left
+    { x: -90,  y:  320, r:  22 }, // a: bottom
+    { x:  40,  y: -310, r: -16 }, // h: top
+    { x:  190, y:  290, r:  20 }, // a: bottom-right
+    { x: -180, y:  240, r: -22 }, // a: bottom-left
+    { x:  0,   y:    0, r:   0 }, // (space)
+    { x:  360, y: -230, r:  26 }  // R: top-right
+  ];
+  const introStart = performance.now();
+  const introDone = reducedMotion;
+
+  // Per-glyph propagande.studio localized cursor-touch dissolve fade & auto-recovery trail!
+  const glyphFade = glyphs.map(() => 0); // 0 = solid, 1 = faded/dissolved
+  let cursorClientX = -9999;
+  let cursorClientY = -9999;
+  let lastCursorX = -9999;
+  let lastCursorY = -9999;
+  let cursorSpeed = 0;
+
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      cursorClientX = e.clientX;
+      cursorClientY = e.clientY;
+      if (lastCursorX > -5000) {
+        const moveDist = Math.hypot(cursorClientX - lastCursorX, cursorClientY - lastCursorY);
+        cursorSpeed = Math.min(1, cursorSpeed + moveDist * 0.04);
+      }
+      lastCursorX = cursorClientX;
+      lastCursorY = cursorClientY;
+    },
+    { passive: true }
+  );
+
   let last = performance.now();
   function tick(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -606,6 +642,11 @@ function boot() {
     const swayEase = 1 - Math.exp(-3.4 * dt);
     mx += (tmx - mx) * swayEase;
     my += (tmy - my) * swayEase;
+    cursorSpeed = Math.max(0, cursorSpeed - dt * 1.9);
+
+    // Intro entrance progress (0 -> 1 over ~1.35s)
+    const elapsedIntro = (now - introStart) / 1000;
+    const introActive = !introDone && elapsedIntro < 1.85;
 
     // Strong dramatic 93grados damped cursor sway across the whole portfolio!
     if (!reducedMotion) {
@@ -634,6 +675,42 @@ function boot() {
 
       const total = glyphs.length;
       glyphs.forEach((g, idx) => {
+        // 1) Multi-direction fly-in assembly on initial load
+        let inX = 0, inY = 0, inR = 0, inOp = 1;
+        if (introActive) {
+          const delay = idx * 0.085;
+          const localIn = Math.max(0, Math.min(1, (elapsedIntro - delay) / 0.98));
+          // Silky expo-out easing so letters decelerate smoothly and lock together!
+          const easeOut = 1 - Math.pow(1 - localIn, 4);
+          const rem = 1 - easeOut;
+          const vec = ASSEMBLY_VECTORS[idx % ASSEMBLY_VECTORS.length];
+          inX = vec.x * rem;
+          inY = vec.y * rem;
+          inR = vec.r * rem;
+          inOp = Math.min(1, localIn * 2.2);
+        }
+
+        // 2) Propagande.studio localized cursor-touch fade & automatic ~1.3s recovery trail!
+        if (!reducedMotion && p < 0.18 && !introActive) {
+          const gr = g.getBoundingClientRect();
+          const gx = gr.left + gr.width * 0.5;
+          const gy = gr.top + gr.height * 0.5;
+          const dist = Math.hypot(cursorClientX - gx, cursorClientY - gy);
+          const radius = Math.max(90, gr.width * 1.45);
+          if (dist < radius) {
+            const prox = 1 - dist / radius;
+            const impulse = prox * (0.55 + cursorSpeed * 0.55);
+            glyphFade[idx] = Math.min(1, Math.max(glyphFade[idx], impulse));
+          }
+        }
+        // Automatic smooth recovery back to crisp solid warm beige (~1.3s!)
+        glyphFade[idx] = Math.max(0, glyphFade[idx] - dt * 0.88);
+        const touchFadeOp = 1 - glyphFade[idx] * 0.86;
+        // Grainy dither-inspired stipple mask intensity via subtle contrast drop + letter dissolve
+        g.classList.toggle("is-dissolving", glyphFade[idx] > 0.18);
+        g.style.setProperty("--dissolve", glyphFade[idx].toFixed(3));
+
+        // 3) Existing 93grados staggered scroll-up dissolve
         const revIdx = total - 1 - idx;
         const start = 0.05 + revIdx * 0.06;
         const span = 0.34;
@@ -641,17 +718,20 @@ function boot() {
         const eased = local * local * (3 - 2 * local);
         const gy = -eased * 125;
         const gRot = reducedMotion ? 0 : eased * 58;
-        g.style.transform = `translate3d(0, ${gy.toFixed(1)}%, 0) rotateX(${gRot.toFixed(1)}deg)`;
-        g.style.opacity = (1 - eased).toFixed(3);
+
+        g.style.transform = `translate3d(${inX.toFixed(1)}px, calc(${inY.toFixed(1)}px + ${gy.toFixed(1)}%), 0) rotateX(${gRot.toFixed(1)}deg) rotateZ(${inR.toFixed(2)}deg)`;
+        g.style.opacity = Math.max(0, inOp * (1 - eased) * touchFadeOp).toFixed(3);
       });
 
       if (heroMeta) {
-        const metaOp = Math.max(0, 1 - Math.max(0, (p - 0.03) / 0.24));
+        const metaIntro = introDone ? 1 : Math.max(0, Math.min(1, (elapsedIntro - 0.72) / 0.6));
+        const metaIntroEase = 1 - Math.pow(1 - metaIntro, 3);
+        const metaScrollOp = Math.max(0, 1 - Math.max(0, (p - 0.03) / 0.24));
         const metaSwayX = reducedMotion ? 0 : -mx * 24;
         const metaSwayY = reducedMotion ? 0 : -my * 12;
-        heroMeta.style.opacity = metaOp.toFixed(3);
-        heroMeta.style.transform = `translate3d(calc(-50% + ${metaSwayX.toFixed(1)}px), ${(-p * 95 + metaSwayY).toFixed(1)}px, 0) rotateZ(${(reducedMotion ? 0 : my * 2.8).toFixed(2)}deg)`;
-        heroMeta.style.pointerEvents = metaOp < 0.1 ? "none" : "auto";
+        heroMeta.style.opacity = (metaIntroEase * metaScrollOp).toFixed(3);
+        heroMeta.style.transform = `translate3d(calc(-50% + ${metaSwayX.toFixed(1)}px), ${(-p * 95 + metaSwayY + (1 - metaIntroEase) * 28).toFixed(1)}px, 0) rotateZ(${(reducedMotion ? 0 : my * 2.8).toFixed(2)}deg)`;
+        heroMeta.style.pointerEvents = metaIntroEase * metaScrollOp < 0.1 ? "none" : "auto";
       }
 
       headerLogo?.classList.toggle("is-visible", p > 0.45);
